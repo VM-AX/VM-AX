@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="573" viewBox="0 0 1100 573" role="img"><title>Language usage and public GitHub activity for VM-AX</title>
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17132b"/><stop offset="1" stop-color="#070910"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#56ffde" stop-opacity=".65"/><stop offset="1" stop-color="#8364ff" stop-opacity=".25"/></linearGradient>
+    <style>@media(prefers-reduced-motion:no-preference){.bar{animation:grow 1.25s ease both;transform-box:fill-box;transform-origin:left center}@keyframes grow{from{transform:scaleX(.01)}to{transform:scaleX(1)}}.pulse{animation:pulse 3s infinite}@keyframes pulse{50%{opacity:.3}}}</style></defs>
+<rect x="1" y="1" width="529" height="433" rx="18" fill="url(#a)" stroke="#54476e"/>
+<rect x="544" y="1" width="555" height="433" rx="18" fill="url(#a)" stroke="#54476e"/>
+<text x="30.0" y="49.0" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#62f5d9">Language radar</text>
+<text x="574.0" y="49.0" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="27" font-weight="700" fill="#62f5d9">Code by language</text>
+<polygon points="265.0,199.6 288.2,216.5 279.3,243.7 250.7,243.7 241.8,216.5" stroke="#403959" stroke-width="1.5" fill="none"/>
+<polygon points="265.0,175.2 311.4,208.9 293.7,263.5 236.3,263.5 218.6,208.9" stroke="#403959" stroke-width="1.5" fill="none"/>
+<polygon points="265.0,150.8 334.6,201.4 308.0,283.2 222.0,283.2 195.4,201.4" stroke="#403959" stroke-width="1.5" fill="none"/>
+<polygon points="265.0,126.4 357.8,193.8 322.4,303.0 207.6,303.0 172.2,193.8" stroke="#403959" stroke-width="1.5" fill="none"/>
+<polygon points="265.0,102.0 381.0,186.3 336.7,322.7 193.3,322.7 149.0,186.3" stroke="#403959" stroke-width="1.5" fill="none"/>
+<path d="M265 224.0 L265.0 102.0" stroke="#463e62"/>
+<path d="M265 224.0 L381.02889498800874 186.2999266862564" stroke="#463e62"/>
+<path d="M265 224.0 L336.70980077968176 322.7000733137436" stroke="#463e62"/>
+<path d="M265 224.0 L193.2901992203183 322.7000733137436" stroke="#463e62"/>
+<path d="M265 224.0 L148.97110501199126 186.29992668625644" stroke="#463e62"/>
+<polygon points="265.0,103.3 329.9,202.9 296.5,267.4 255.4,237.2 257.1,221.4" fill="url(#b)" stroke="#62f5d9" stroke-width="3"/>
+<circle cx="265.0" cy="103.25121609638498" r="5" fill="#bdfff1"/>
+<text x="265.0" y="79.7" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="18.5" font-weight="600" fill="#f2f3ff">JavaScript</text>
+<circle cx="329.85919498497316" cy="202.92597006757168" r="5" fill="#bdfff1"/>
+<text x="408.9" y="184.3" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#f2f3ff">CSS</text>
+<circle cx="296.49746738425466" cy="267.3525446483186" r="5" fill="#bdfff1"/>
+<text x="353.9" y="353.4" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#f2f3ff">Java</text>
+<circle cx="255.41359559935242" cy="237.19455369937663" r="5" fill="#bdfff1"/>
+<text x="176.1" y="353.4" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#f2f3ff">HTML</text>
+<circle cx="257.06428062348346" cy="221.42152847079265" r="5" fill="#bdfff1"/>
+<text x="121.1" y="184.3" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="600" fill="#f2f3ff">C++</text>
+<text x="265.0" y="412.0" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="18" font-weight="500" fill="#b6b7cd">Log scale · share of code</text>
+<rect x="574" y="77" width="462.03803278688525" height="11" rx="0" fill="#ffdf5b" stroke="none"/>
+<circle cx="581" cy="126.0" r="6" fill="#ffdf5b"/>
+<text x="600.0" y="133.0" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#f2f3ff">JavaScript</text>
+<text x="1069.0" y="133.0" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" fill="#62f5d9">93.15%</text>
+<rect x="575" y="147.0" width="495" height="7" rx="3" fill="#2a2641" stroke="none"/>
+<g class="bar"><rect x="575" y="147.0" width="461.1065044949762" height="7" rx="3" fill="#ffdf5b" stroke="none"/></g>
+<rect x="1036.0380327868852" y="77" width="23.092459016393445" height="11" rx="0" fill="#ae8aff" stroke="none"/>
+<circle cx="581" cy="182.8" r="6" fill="#ae8aff"/>
+<text x="600.0" y="189.8" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#f2f3ff">CSS</text>
+<text x="1069.0" y="189.8" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" fill="#62f5d9">4.66%</text>
+<rect x="575" y="203.8" width="495" height="7" rx="3" fill="#2a2641" stroke="none"/>
+<g class="bar"><rect x="575" y="203.8" width="23.045901639344265" height="7" rx="3" fill="#ae8aff" stroke="none"/></g>
+<rect x="1059.1304918032786" y="77" width="9.816830601092896" height="11" rx="0" fill="#ff9275" stroke="none"/>
+<circle cx="581" cy="239.6" r="6" fill="#ff9275"/>
+<text x="600.0" y="246.6" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#f2f3ff">Java</text>
+<text x="1069.0" y="246.6" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" fill="#62f5d9">1.98%</text>
+<rect x="575" y="260.6" width="495" height="7" rx="3" fill="#2a2641" stroke="none"/>
+<g class="bar"><rect x="575" y="260.6" width="9.797038603913274" height="7" rx="3" fill="#ff9275" stroke="none"/></g>
+<rect x="1068.9473224043716" y="77" width="0.7530783242258652" height="11" rx="0" fill="#ff6584" stroke="none"/>
+<circle cx="581" cy="296.4" r="6" fill="#ff6584"/>
+<text x="600.0" y="303.4" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#f2f3ff">HTML</text>
+<text x="1069.0" y="303.4" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" fill="#62f5d9">0.15%</text>
+<rect x="575" y="317.4" width="495" height="7" rx="3" fill="#2a2641" stroke="none"/>
+<g class="bar"><rect x="575" y="317.4" width="3" height="7" rx="3" fill="#ff6584" stroke="none"/></g>
+<rect x="1069.7004007285975" y="77" width="0.2995992714025501" height="11" rx="0" fill="#68a2ff" stroke="none"/>
+<circle cx="581" cy="353.2" r="6" fill="#68a2ff"/>
+<text x="600.0" y="360.2" text-anchor="start" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="600" fill="#f2f3ff">C++</text>
+<text x="1069.0" y="360.2" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="22" font-weight="600" fill="#62f5d9">0.06%</text>
+<rect x="575" y="374.2" width="495" height="7" rx="3" fill="#2a2641" stroke="none"/>
+<g class="bar"><rect x="575" y="374.2" width="3" height="7" rx="3" fill="#68a2ff" stroke="none"/></g>
+<text x="574.0" y="414.0" text-anchor="start" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="17" font-weight="500" fill="#b6b7cd">LAST SYNC</text>
+<text x="1068.0" y="414.0" text-anchor="end" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="18" font-weight="500" fill="#b6b7cd">24 DEC 2026</text>
+<rect x="1" y="448" width="1098" height="124" rx="18" fill="url(#a)" stroke="#54476e"/>
+<text x="138.0" y="491.0" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" fill="#b6b7cd">Repositories</text>
+<text x="138.0" y="545.0" text-anchor="middle" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="43" font-weight="700" fill="#62f5d9">7</text>
+<rect x="275" y="472" width="1" height="76" rx="0" fill="#3c3655" stroke="none"/>
+<text x="413.0" y="491.0" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" fill="#b6b7cd">Commits · 365d</text>
+<text x="413.0" y="545.0" text-anchor="middle" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="43" font-weight="700" fill="#62f5d9">187</text>
+<rect x="550" y="472" width="1" height="76" rx="0" fill="#3c3655" stroke="none"/>
+<text x="688.0" y="491.0" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" fill="#b6b7cd">Pull requests</text>
+<text x="688.0" y="545.0" text-anchor="middle" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="43" font-weight="700" fill="#62f5d9">1</text>
+<rect x="825" y="472" width="1" height="76" rx="0" fill="#3c3655" stroke="none"/>
+<text x="963.0" y="491.0" text-anchor="middle" font-family="Segoe UI,DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" fill="#b6b7cd">Stars earned</text>
+<text x="963.0" y="545.0" text-anchor="middle" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="43" font-weight="700" fill="#62f5d9">0</text>
+</svg>
