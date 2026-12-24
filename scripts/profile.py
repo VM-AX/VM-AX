@@ -38,7 +38,7 @@ def api(path, **params):
 
 def measure():
     now = dt.datetime.now(dt.timezone.utc)
-    since = (now - dt.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    since = (now - dt.timedelta(days=364)).strftime("%Y-%m-%dT00:00:00Z")
     public = []
     page = 1
     while True:
@@ -47,22 +47,27 @@ def measure():
         if 'rel="next"' not in links: break
         page += 1
     counts = collections.Counter()
-    commits = 0
+    daily = collections.Counter()
     for repo in public:
         path = "repos/" + USER + "/" + quote(repo["name"],safe="") + "/"
         if repo["name"].lower()!=USER.lower():
             counts.update(api(path+"languages")[0])
         try:
-            result, links = api(path+"commits",author=USER,since=since,per_page=1)
-            last = re.search(r'[?&]page=(\d+)[^>]*>; rel="last"',links)
-            if 'rel="next"' in links and not last: raise RuntimeError("Missing commit count")
-            commits += int(last[1]) if last else len(result)
+            commit_page = 1
+            while True:
+                result, links = api(path+"commits", author=USER, since=since, per_page=100, page=commit_page)
+                for item in result:
+                    stamp = dt.date.fromisoformat(item["commit"]["committer"]["date"][:10])
+                    if 0 <= (now.date()-stamp).days < 365:
+                        daily[stamp] += 1
+                if 'rel="next"' not in links: break
+                commit_page += 1
         except HTTPError as e:
             if e.code!=409 or repo["size"]: raise
     prs,_=api("search/issues",q="is:pr is:public author:"+USER,per_page=1)
     if prs["incomplete_results"]: raise RuntimeError("Incomplete pull request count")
     if not public or not counts: raise RuntimeError("No public project data")
-    return counts, [len(public),commits,prs["total_count"],sum(r["stargazers_count"] for r in public)],now.strftime("%d %b %Y").upper()
+    return counts, [len(public),sum(daily.values()),prs["total_count"],sum(r["stargazers_count"] for r in public)],now.date(), daily
 
 def txt(x,y,label,size=22,fill=INK,anchor="start",weight=500,font=FONT):
     return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-family="{font}" font-size="{size}" font-weight="{weight}" fill="{fill}">{escape(str(label))}</text>'
@@ -73,14 +78,15 @@ def rect(x,y,w,h,fill,rx=0,stroke="none"):
 def svg(w,h,title):
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{escape(title)}</title>'
 
-def dashboard(counts, values, date):
+def dashboard(counts, values, today, daily):
+    date=today.strftime("%d %b %Y").upper()
     total = sum(counts.values())
     pairs = sorted(counts.items(),key=lambda pair:(-pair[1],pair[0]))
     if len(pairs)>7: pairs = pairs[:6]+[("Other",sum(v for _,v in pairs[6:]))]
     rows = [(k,v/total) for k,v in pairs]
     n = len(rows)
     h = max(434,157+54*n)
-    out = [svg(1100,h+139,"Language usage and public GitHub activity for "+USER),
+    out = [svg(1100,h+389,"Language usage and public GitHub activity for "+USER),
     """<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17132b"/><stop offset="1" stop-color="#070910"/></linearGradient>
     <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#56ffde" stop-opacity=".65"/><stop offset="1" stop-color="#8364ff" stop-opacity=".25"/></linearGradient>
     <style>@media(prefers-reduced-motion:no-preference){.bar{animation:grow 1.25s ease both;transform-box:fill-box;transform-origin:left center}@keyframes grow{from{transform:scaleX(.01)}to{transform:scaleX(1)}}.pulse{animation:pulse 3s infinite}@keyframes pulse{50%{opacity:.3}}}</style></defs>"""]
@@ -124,29 +130,58 @@ def dashboard(counts, values, date):
         x=138+i*275
         if i:out.append(rect(x-138,h+38,1,76,"#3c3655"))
         out += [txt(x,h+57,label,21,SUB,"middle",600),txt(x,h+111,f"{val:,}",43,MINT,"middle",700,MONO)]
+    # Each column is a calendar week. Skip days outside the rolling year.
+    first = today - dt.timedelta(days=364)
+    monday = first - dt.timedelta(days=first.weekday())
+    out += [rect(1,h+153,1098,235,"#0b1019",18,"#2c4450"),
+            txt(31,h+195,"Commit activity",26,MINT,weight=700),
+            txt(1067,h+193,f"{len(daily)} active days  /  365",19,SUB,"end",font=MONO)]
+    colors = ["#1b2834","#155552","#16897e","#2ad3b4","#91ffe5"]
+    for i in range(365):
+        day=first+dt.timedelta(days=i)
+        col=(day-monday).days//7
+        x=74+col*18.8
+        if day.day==1 and col<51: out.append(txt(x,h+226,day.strftime("%b"),15,SUB,font=MONO))
+        n=daily.get(day,0)
+        fill=colors[sum(n>=limit for limit in [1,3,6,10])]
+        out.append(rect(round(x,2),h+237+day.weekday()*19,15.5,15.5,fill,3))
+    for i,label in [(0,"Mon"),(2,"Wed"),(4,"Fri"),(6,"Sun")]:
+        out.append(txt(28,h+250+i*19,label,15,SUB,font=MONO))
     return "\n".join(out+["</svg>"])
 
 def skills(counts):
     icons=json.loads((ROOT/"scripts/icons.json").read_text(encoding="utf8"))
     names=list(icons)+[k for k in sorted(counts) if k not in icons]
-    cols=min(10,math.ceil(len(names)/2)) if len(names)<20 else 10
-    h=76*math.ceil(len(names)/cols)+8
-    out=[svg(76*cols+8,h,", ".join(names)), """<style>@media(prefers-reduced-motion:no-preference){.edge{animation:glow 5s ease infinite}@keyframes glow{0%,40%,100%{opacity:.05}15%{opacity:.76}}}</style>"""]
-    for i,k in enumerate(names):
-        x=7+i%cols*76;y=7+i//cols*76
-        out += [f'<g transform="translate({x} {y})"><title>{escape(k)}</title>',rect(0,0,65,65,"#171b29",13,"#34344b"),f'<rect class="edge" width="65" height="65" rx="13" fill="none" stroke="#8c79ff" stroke-width="2" opacity=".1" style="animation-delay:-{i*.21:.2f}s"/>']
-        if k in icons:out.append(icons[k])
-        else:
-            name=k if len(k)<=6 else k[:5]+"…"
-            out.append(txt(32,40,name,min(26,86/len(name)),MINT,"middle",700,MONO))
-        out.append("</g>")
+    groups=[
+        ("Languages",["JavaScript","Java","C++","HTML","CSS"]+[k for k in names if k not in icons]),
+        ("Frontend",["React","Tailwind CSS","Vite"]),
+        ("Backend & data",["Node.js","Express","MongoDB","Mongoose"]),
+        ("Tools",["Git","GitHub","npm","JSON"]),
+    ]
+    width=942
+    height=292+max(0, math.ceil(len(groups[0][1])/7)-1)*65
+    out=[svg(width,height,", ".join(names)), """<style>@media(prefers-reduced-motion:no-preference){.edge{animation:glow 6s ease infinite}@keyframes glow{0%,36%,100%{opacity:.05}15%{opacity:.7}}}</style>"""]
+    out.append(rect(1,1,width-2,height-2,"#0a1017",15,"#29394a"))
+    for gi,(label,keys) in enumerate(groups):
+        x0=75+(gi%2)*455
+        y0=40+(height-151 if gi>1 else 0)
+        out.append(txt(x0,y0,label,23,MINT,weight=650,font=MONO))
+        for i,k in enumerate(keys):
+            x=x0+i%7*61
+            y=y0+15+i//7*65
+            out += [f'<g transform="translate({x} {y}) scale(.81)"><title>{escape(k)}</title>',rect(0,0,65,65,"#171b29",13,"#34344b"),f'<rect class="edge" width="65" height="65" rx="13" fill="none" stroke="#8c79ff" stroke-width="2" opacity=".1" style="animation-delay:-{(gi*5+i)*.21:.2f}s"/>']
+            if k in icons:out.append(icons[k])
+            else:
+                name=k if len(k)<=6 else k[:5]+"…"
+                out.append(txt(32,40,name,min(26,86/len(name)),MINT,"middle",700,MONO))
+            out.append("</g>")
     return "\n".join(out+["</svg>"])
 
 if __name__=="__main__":
     from xml.etree.ElementTree import fromstring
-    counts,values,today=measure()
+    counts,values,today,daily=measure()
     print(counts,values,today)
-    images={"activity.svg":dashboard(counts,values,today),"skills.svg":skills(counts)}
+    images={"activity.svg":dashboard(counts,values,today,daily),"skills.svg":skills(counts)}
     for content in images.values():fromstring(content)
     OUT.mkdir(exist_ok=True)
     for name,content in images.items():(OUT/name).write_text(content+"\n",encoding="utf8")
