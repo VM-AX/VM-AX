@@ -1,45 +1,51 @@
-<p><img width="100%" src="./event-horizon.gif" alt="Mohit Singh · VM-AX · Full-stack developer. Violet light orbits a black hole."></p>
+<p align="center"><img src="./profile/contact.gif" width="100%" alt="Mohit Singh · VM-AX · Full-stack developer. Two halftone hands reach for a floating violet emblem."></p>
 
-<p align="center"><a href="https://www.linkedin.com/in/-mohitsingh/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp; <a href="#projects">Projects</a> &nbsp; · &nbsp; <a href="#java-challenge">Java challenge</a> &nbsp; · &nbsp; <a href="https://github.com/VM-AX?tab=repositories">Repositories</a></p>
+<h2 align="center">About me</h2>
 
-## Hey, I’m Mohit.
+I’m **Mohit Singh**, a full-stack developer. I build web apps with **React, Node.js, Express and MongoDB**, and I practice algorithms in **Java**.
 
-I build web apps in **JavaScript** and solve algorithm problems in **Java**. I like following a feature all the way from the first click in React to the data that ends up in MongoDB.
+I like following a feature from the first click to the database. In [FlavorShare](https://github.com/VM-AX/-FlavorShare), that started with a question. If a cook changes a rating from five stars to three, how do I make sure their vote only counts once?
 
-Take a five-star rating. What happens when the same person comes back tomorrow and changes it to three? That little question shaped how I built [ratings in FlavorShare](https://github.com/VM-AX/-FlavorShare/blob/main/server/controllers/ratingController.js).
+<p align="center"><a href="#projects">Explore my projects</a> &nbsp; · &nbsp; <a href="#java-challenge">Try the Java challenge</a> &nbsp; · &nbsp; <a href="#contacts">Get in touch</a></p>
 
-<p><img width="100%" src="./stack.png" alt="Languages and tools: JavaScript, Java, C++, HTML, CSS, Git, React, Tailwind CSS, Node.js, Express, MongoDB and Vite."></p>
+<h2 align="center">Skills</h2>
 
-<p><a href="https://github.com/VM-AX?tab=repositories"><img width="100%" src="./activity.png" alt="Public GitHub snapshot on 16 December 2026. 196 commits, 7 repositories, 21 distinct algorithm problems and 0 stars earned."></a></p>
+<p align="center"><img src="./profile/skills.svg" width="454" alt="JavaScript, Java, C++, HTML, CSS, React, Tailwind CSS, Vite, Node.js, Express, MongoDB, Mongoose, Git, GitHub, npm and JSON"></p>
+
+<h2 align="center">Languages and activity</h2>
+
+<p align="center"><a href="https://github.com/VM-AX?tab=repositories"><img width="100%" src="./profile/activity.svg" alt="Daily GitHub analytics for VM-AX. Language radar, code percentages, repositories, commits in the last year, pull requests and stars."></a></p>
 
 <details>
-<summary>How I counted the numbers</summary>
+<summary>How these numbers update</summary>
 
-This snapshot counts commits attributed to **VM-AX** on the default branches of my public repositories, through [ec4d2d5](https://github.com/VM-AX/VM-AX/commit/ec4d2d5da63b38d6feee0158220509bfc51e6f93). The chart covers 2026 through December 16. Stars are those received by the repositories. I counted each problem in [Daily LeetCode](https://github.com/VM-AX/Daily-Leetcode) once, even when I solved it more than once.
+[GitHub Actions](https://github.com/VM-AX/VM-AX/actions/workflows/profile.yml) checks my public, non-fork repositories daily. Language shares come from the bytes GitHub attributes to each language, excluding this profile. The radar uses a logarithmic scale so smaller languages stay visible.
+
+Commits cover the last 365 days on default branches. Pull requests count those I’ve opened in public repositories. Stars are the ones my public, non-fork repositories have received.
 
 </details>
 
-## Projects
+<h2 align="center">Projects</h2>
 
 ### [Resume Roaster](https://github.com/VM-AX/ai-resume-roaster) &nbsp; · &nbsp; Comparing résumé drafts
 
 A score tells you how a draft performed. I wanted to see **which words changed**. The comparison view highlights additions and deletions between versions, down to a single word.
 
-[View the React component](https://github.com/VM-AX/ai-resume-roaster/blob/main/ai-resume-checker-ui-boilerplate-code/src/components/resume/DiffView.jsx) &nbsp; ↗ &nbsp; [Read the comparison logic](https://github.com/VM-AX/ai-resume-roaster/blob/main/backend/src/services/diffService.js)
+[View the React component](https://github.com/VM-AX/ai-resume-roaster/blob/main/ai-resume-checker-ui-boilerplate-code/src/components/resume/DiffView.jsx) &nbsp; · &nbsp; [Read the comparison logic](https://github.com/VM-AX/ai-resume-roaster/blob/main/backend/src/services/diffService.js)
 
 ### [ReThread](https://github.com/VM-AX/Rethread) &nbsp; · &nbsp; A second life for clothes
 
 A jacket with a broken zipper might need a repair before it finds a buyer. I built a way to attach photos to a repair request, describe the damage, and let a repair partner pick up the job.
 
-[Explore repair requests](https://github.com/VM-AX/Rethread/blob/main/backend/controllers/repairController.js) &nbsp; ↗ &nbsp; [See the data model](https://github.com/VM-AX/Rethread/blob/main/backend/models/Repair.js)
+[Explore repair requests](https://github.com/VM-AX/Rethread/blob/main/backend/controllers/repairController.js) &nbsp; · &nbsp; [See the data model](https://github.com/VM-AX/Rethread/blob/main/backend/models/Repair.js)
 
 ### [FlavorShare](https://github.com/VM-AX/-FlavorShare) &nbsp; · &nbsp; One cook, one vote
 
-Back to that five-star rating. The server looks up the existing vote by **user and recipe**, replaces the five with a three, and recalculates the average. The cook gets to change their mind without getting a second vote.
+When a cook changes a rating from five stars to three, the server looks up the existing vote by **user and recipe**, updates the rating, and recalculates the average. The cook gets to change their mind without getting a second vote.
 
-[Read the rating logic](https://github.com/VM-AX/-FlavorShare/blob/main/server/controllers/ratingController.js) &nbsp; ↗ &nbsp; [Explore the recipe page](https://github.com/VM-AX/-FlavorShare/blob/main/client/src/pages/RecipeDetails.jsx)
+[Read the rating logic](https://github.com/VM-AX/-FlavorShare/blob/main/server/controllers/ratingController.js) &nbsp; · &nbsp; [Explore the recipe page](https://github.com/VM-AX/-FlavorShare/blob/main/client/src/pages/RecipeDetails.jsx)
 
-## Java challenge
+<h2 align="center">Java challenge</h2>
 
 **Can you turn a square grid 90° clockwise without creating another grid?** Follow the 7 in the bottom-left corner. Where will it land?
 
@@ -64,8 +70,12 @@ Only the values above the diagonal need to swap with their counterparts below it
 
 </details>
 
----
+<h2 align="center">Contacts</h2>
 
-<p align="center"><strong>What edge case would you test first?</strong><br><a href="https://www.linkedin.com/in/-mohitsingh/">Tell me on LinkedIn</a> &nbsp; · &nbsp; <a href="https://github.com/VM-AX/Daily-Leetcode">Browse my solutions</a></p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/-mohitsingh/"><img src="./profile/linkedin.svg" height="34" alt="LinkedIn"></a>
+  &nbsp;<a href="https://www.instagram.com/_vmax__/"><img src="./profile/instagram.svg" height="34" alt="Instagram"></a>
+  &nbsp;<a href="https://github.com/VM-AX?tab=repositories"><img src="./profile/github.svg" height="34" alt="GitHub"></a>
+</p>
 
-<!-- Technology icons from https://github.com/devicons/devicon. All product marks belong to their respective owners. -->
+<!-- Technology marks from https://github.com/devicons/devicon. Each brand belongs to its respective owner. -->
